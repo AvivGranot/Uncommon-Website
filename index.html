@@ -61,7 +61,48 @@
             <h1>Uncommon People in a Common World</h1>
             <p class="hero-quote" data-text="&quot;If you would not be forgotten, as soon as you are dead and rotten, either write things worth reading, or do things worth writing&quot;">"If you would not be forgotten, as soon as you are dead and rotten, either write things worth reading, or do things worth writing"</p>
             <span class="hero-attribution">Benjamin Franklin</span>
+        </section>
 
+        <section class="posts-section" id="posts">
+            <span class="category-label">Essays</span>
+
+            <article class="post-card">
+                <span class="post-number">01</span>
+                <h3><a href="Assets/Posts/post1.html">Commonness VS. Uncommonness</a></h3>
+                <p class="post-excerpt">"God must have loved the common man, that he created so many of them"</p>
+                <span class="post-attribution">Abraham Lincoln</span>
+            </article>
+
+            <article class="post-card">
+                <span class="post-number">02</span>
+                <h3><a href="Assets/Posts/post4.html">Common Environments</a></h3>
+                <p class="post-excerpt">"Do not be afraid to give up the good to go for the best"</p>
+                <span class="post-attribution">John D. Rockefeller</span>
+            </article>
+
+            <article class="post-card">
+                <span class="post-number">03</span>
+                <h3><a href="Assets/Posts/post3.html">Defining Commonness</a></h3>
+                <p class="post-excerpt">1st Case Study</p>
+                <span class="post-attribution">Cameron's Pastry Shop</span>
+            </article>
+
+            <article class="post-card">
+                <span class="post-number">04</span>
+                <h3><a href="Assets/Posts/post2.html">Entrepreneurship VS. Uncommonness</a></h3>
+                <p class="post-excerpt">"Good steel can withstand any temperature"</p>
+                <span class="post-attribution">Empress Dowager T'zu-his</span>
+            </article>
+
+            <article class="post-card">
+                <span class="post-number">05</span>
+                <h3><a href="Assets/Posts/post5.html">Black Swans Vs. Uncommon People</a></h3>
+                <p class="post-excerpt">"Invest in preparedness, not in prediction"</p>
+                <span class="post-attribution">Nassim Nicholas Taleb</span>
+            </article>
+        </section>
+
+        <section class="books-section">
             <div class="reading-list" id="reading-list">
                 <span class="category-label">Reading List</span>
                 <ol class="rl-list">
@@ -163,45 +204,6 @@
                 </ol>
                 <button type="button" class="rl-toggle" aria-expanded="false" hidden>Show all books</button>
             </div>
-        </section>
-
-        <section class="posts-section" id="posts">
-            <span class="category-label">Essays</span>
-
-            <article class="post-card">
-                <span class="post-number">05</span>
-                <h3><a href="Assets/Posts/post5.html">Black Swans Vs. Uncommon People</a></h3>
-                <p class="post-excerpt">"Invest in preparedness, not in prediction"</p>
-                <span class="post-attribution">Nassim Nicholas Taleb</span>
-            </article>
-
-            <article class="post-card">
-                <span class="post-number">04</span>
-                <h3><a href="Assets/Posts/post2.html">Entrepreneurship VS. Uncommonness</a></h3>
-                <p class="post-excerpt">"Good steel can withstand any temperature"</p>
-                <span class="post-attribution">Empress Dowager T'zu-his</span>
-            </article>
-
-            <article class="post-card">
-                <span class="post-number">03</span>
-                <h3><a href="Assets/Posts/post3.html">Defining Commonness</a></h3>
-                <p class="post-excerpt">1st Case Study</p>
-                <span class="post-attribution">Cameron's Pastry Shop</span>
-            </article>
-
-            <article class="post-card">
-                <span class="post-number">02</span>
-                <h3><a href="Assets/Posts/post4.html">Common Environments</a></h3>
-                <p class="post-excerpt">"Do not be afraid to give up the good to go for the best"</p>
-                <span class="post-attribution">John D. Rockefeller</span>
-            </article>
-
-            <article class="post-card">
-                <span class="post-number">01</span>
-                <h3><a href="Assets/Posts/post1.html">Commonness VS. Uncommonness</a></h3>
-                <p class="post-excerpt">"God must have loved the common man, that he created so many of them"</p>
-                <span class="post-attribution">Abraham Lincoln</span>
-            </article>
         </section>
 
     </main>
@@ -331,7 +333,6 @@
                 async startAnimation() {
                     await this.typeQuote();
                     await this.typeAttribution();
-                    this.revealReadingList();
                     await this.delay(200);
                     await this.revealSections();
                 }
@@ -410,16 +411,15 @@
                         // Remove scroll lock
                         document.body.classList.remove('animation-in-progress');
 
-                        // Stagger the reveal of each section
+                        // Stagger the reveal: essays, book list, footer
                         const sections = [
-                            this.postsSection,
-                            this.footer
+                            () => this.postsSection.classList.add('section-visible'),
+                            () => this.revealReadingList(),
+                            () => this.footer.classList.add('section-visible')
                         ];
 
-                        sections.forEach((section, index) => {
-                            setTimeout(() => {
-                                section.classList.add('section-visible');
-                            }, index * 150);
+                        sections.forEach((reveal, index) => {
+                            setTimeout(reveal, index * 150);
                         });
 
                         // Resolve after all sections have started animating

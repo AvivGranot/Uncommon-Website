@@ -1,8 +1,15 @@
 /* ========================================
-   READING LIST (hero, under the Franklin quote)
+   READING LIST (its own section, under the essays)
    One book per row, set like the concept E table (no headings).
    Uses only the tokens from style.css; every word in --text-primary.
    ======================================== */
+
+/* Same column as the Essays section */
+.books-section {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
 
 .reading-list {
   width: 100%;
@@ -133,7 +140,7 @@
 }
 
 /* ========================================
-   HOMEPAGE: essays now end the page (Foundation, Goals, About removed),
+   HOMEPAGE: the book list ends the page (Foundation, Goals, About removed),
    so close the gap to the footer to match the spacing between essays.
    ======================================== */
 
